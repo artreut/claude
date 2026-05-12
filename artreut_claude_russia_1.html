@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Как зарегистрироваться в Claude из России — artreut</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,700;0,800;0,900;1,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green: #00C853;
+  --green-light: #69F0AE;
+  --green-pale: #E8FFF2;
+  --green-card: #F4FFF9;
+  --black: #0A0A0A;
+  --gray: #6B7280;
+  --gray-light: #F3F4F6;
+  --white: #ffffff;
+  --slide-w: 1080px;
+  --slide-h: 1350px;
+}
+
+body {
+  background: #111;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px 60px;
+  gap: 20px;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ─── CONTROLS ─── */
+.controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.ctrl-btn {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 24px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: background .2s, color .2s;
+  letter-spacing: .02em;
+}
+.ctrl-btn:hover { background: var(--green); color: #000; }
+.scale-info { color: #444; font-size: 12px; }
+
+/* ─── WRAPPER ─── */
+.carousel-outer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.scale-wrap {
+  transform-origin: top center;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ─── SLIDE BASE ─── */
+.slide {
+  width: var(--slide-w);
+  height: var(--slide-h);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, #ffffff 0%, #e8fff2 35%, #c5f5da 70%, #a5edca 100%);
+  flex-shrink: 0;
+  page-break-after: always;
+}
+
+/* ─── DECORATIVE CIRCLES ─── */
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ─── COUNTER ─── */
+.counter {
+  position: absolute;
+  top: 54px; right: 60px;
+  font-family: 'Inter', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: rgba(0,0,0,.3);
+  letter-spacing: .04em;
+}
+.counter span { color: var(--black); }
+
+/* ─── TAG ─── */
+.slide-tag {
+  position: absolute;
+  top: 54px; left: 60px;
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: rgba(0,0,0,.35);
+}
+
+/* ─── GREEN LINE ─── */
+.green-line {
+  width: 72px; height: 7px;
+  background: var(--green);
+  border-radius: 4px;
+  position: absolute;
+}
+
+/* ─── BADGE ─── */
+.badge {
+  position: absolute;
+  bottom: 48px; left: 60px; right: 60px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.badge-avatar {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: var(--black);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.badge-avatar span {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--green);
+}
+.badge-info { flex: 1; }
+.badge-name {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--black);
+  line-height: 1.2;
+}
+.badge-sub {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray);
+  margin-top: 2px;
+}
+.badge-cta {
+  background: var(--black);
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 800;
+  padding: 14px 24px;
+  border-radius: 40px;
+  white-space: nowrap;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ─── WHITE CARD ─── */
+.card {
+  background: var(--white);
+  border-radius: 36px;
+  border: 1.5px solid rgba(0,0,0,.06);
+  box-shadow: 0 4px 40px rgba(0,0,0,.06);
+  padding: 48px 52px;
+  position: absolute;
+}
+
+/* ─── STEP NUMBER ─── */
+.step-pill {
+  background: var(--green);
+  border-radius: 50px;
+  padding: 10px 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: absolute;
+}
+.step-pill-num {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--white);
+}
+.step-pill-label {
+  font-size: 16px;
+  font-weight: 700;
+  color: rgba(255,255,255,.8);
+}
+
+/* ─── TYPOGRAPHY ─── */
+.t-display {
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 900;
+  color: var(--black);
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+}
+.t-green { color: var(--green); }
+.t-body {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  color: #333;
+  line-height: 1.7;
+}
+.t-bold { font-weight: 800; color: var(--black); }
+
+/* ─── ITEMS ─── */
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1.5px solid #f0f0f0;
+}
+.item-row:last-child { border-bottom: none; }
+.item-num {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--white);
+}
+.item-text {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--black);
+}
+
+/* ─── LINK TAG ─── */
+.link-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0,200,83,.1);
+  border: 1.5px solid rgba(0,200,83,.25);
+  border-radius: 12px;
+  padding: 10px 18px;
+  text-decoration: none;
+  margin-top: 12px;
+}
+.link-tag span {
+  font-family: 'Inter', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: #008c3a;
+}
+.link-icon { font-size: 18px; }
+
+/* ─── STEP ITEMS ─── */
+.step-item {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+.step-circle {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-weight: 900;
+  font-size: 14px;
+  color: var(--white);
+  font-family: 'Inter Tight', sans-serif;
+}
+.step-text { font-size: 26px; font-weight: 600; color: var(--black); line-height: 1.4; padding-top: 4px; }
+
+/* ─── WARNING ─── */
+.warn-box {
+  background: rgba(255,200,0,.12);
+  border: 1.5px solid rgba(255,180,0,.3);
+  border-radius: 20px;
+  padding: 20px 28px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-top: 20px;
+}
+.warn-text { font-size: 22px; font-weight: 600; color: #7a5f00; line-height: 1.5; }
+
+/* ─── SEPARATOR ─── */
+.sep { width: 100%; height: 1.5px; background: #f0f0f0; margin: 24px 0; }
+
+/* ═══════════════════════════════
+   SLIDES
+═══════════════════════════════ */
+
+/* ── SLIDE 1: COVER ── */
+#s1 .deco1 { width: 700px; height: 700px; background: rgba(0,200,83,.08); top: -200px; right: -200px; }
+#s1 .deco2 { width: 400px; height: 400px; background: rgba(0,200,83,.06); bottom: 200px; left: -120px; }
+
+/* ── SLIDE 7: WHAT ── */
+.what-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── SLIDE 8: FINAL ── */
+#s8 .deco1 { width: 800px; height: 800px; background: rgba(0,200,83,.07); bottom: -300px; right: -200px; }
+
+/* ─── PRINT / SCREENSHOT ─── */
+@media print {
+  body { background: white; padding: 0; gap: 0; }
+  .controls, .scale-info { display: none; }
+  .slide { page-break-after: always; box-shadow: none; }
+  .scale-wrap { transform: none !important; }
+}
+
+/* ─── SEPARATOR BETWEEN SLIDES ─── */
+.slide-sep {
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #2a2a2a, transparent);
+}
+.slide-label {
+  color: #333;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 6px 0;
+  background: #111;
+}
+</style>
+</head>
+<body>
+
+<div class="controls">
+  <button class="ctrl-btn" onclick="setScale(0.3)">Мини</button>
+  <button class="ctrl-btn" onclick="setScale(0.45)">Средний</button>
+  <button class="ctrl-btn" onclick="setScale(0.6)">Большой</button>
+  <button class="ctrl-btn" id="printBtn" onclick="window.print()">🖨 Скринить / Печать</button>
+  <span class="scale-info">← листай вниз, скринь каждый слайд</span>
+</div>
+
+<div class="carousel-outer">
+<div class="scale-wrap" id="scaleWrap">
+
+<!-- ════════════════════════════════
+     СЛАЙД 1 — ОБЛОЖКА
+════════════════════════════════ -->
+<div class="slide-label">Слайд 1 / 8</div>
+<div class="slide" id="s1">
+  <div class="deco-circle deco1"></div>
+  <div class="deco-circle deco2"></div>
+
+  <div class="slide-tag">artreut · гайд</div>
+  <div class="counter"><span>1</span> / 8 →</div>
+
+  <!-- Title block -->
+  <div style="position:absolute; top:140px; left:60px; right:60px;">
+    <div class="green-line" style="position:relative; margin-bottom:36px;"></div>
+    <div class="t-display" style="font-size:100px; margin-bottom:16px;">
+      Как войти<br>в <span class="t-green">Claude</span>
+    </div>
+    <div class="t-display" style="font-size:66px; color:rgba(0,0,0,.35);">
+      из России
+    </div>
+    <div style="font-size:28px; font-weight:600; color:var(--gray); margin-top:24px;">
+      Пошагово · без боли · работает ✓
+    </div>
+  </div>
+
+  <!-- Card -->
+  <div class="card" style="left:60px; right:60px; bottom:148px; top:590px;">
+    <div style="font-family:'Inter Tight',sans-serif; font-size:20px; font-weight:900; color:var(--black); margin-bottom:32px; letter-spacing:-.01em;">
+      Что внутри
+    </div>
+    <div class="item-row">
+      <div class="item-num">1</div>
+      <div class="item-text">Включить VPN</div>
+    </div>
+    <div class="item-row">
+      <div class="item-num">2</div>
+      <div class="item-text">Зарегистрироваться</div>
+    </div>
+    <div class="item-row">
+      <div class="item-num">3</div>
+      <div class="item-text">Решить проблему с номером</div>
+    </div>
+    <div class="item-row">
+      <div class="item-num">4</div>
+      <div class="item-text">Оплатить из России</div>
+    </div>
+    <div class="item-row">
+      <div class="item-num">5</div>
+      <div class="item-text">Первый запрос Claude</div>
+    </div>
+  </div>
+
+  <div class="badge">
+    <div class="badge-avatar"><span>AR</span></div>
+    <div class="badge-info">
+      <div class="badge-name">artreut</div>
+      <div class="badge-sub">Websites, Brand Identity, AI</div>
+    </div>
+    <div class="badge-cta">Сохрани 🔖</div>
+  </div>
+</div>
+
+<div class="slide-sep"></div>
+
+<!-- ════════════════════════════════
+     СЛАЙД 2 — VPN
+════════════════════════════════ -->
+<div class="slide-label">Слайд 2 / 8</div>
+<div class="slide" id="s2">
+  <div class="slide-tag">Шаг 1 из 5</div>
+  <div class="counter"><span>2</span> / 8 →</div>
+
+  <div style="position:absolute; top:130px; left:60px; right:60px;">
+    <div class="green-line" style="position:relative; margin-bottom:32px;"></div>
+    <div class="t-display" style="font-size:96px;">
+      Включи<br><span class="t-green">VPN</span>
+    </div>
+    <div style="font-size:26px; font-weight:600; color:var(--gray); margin-top:16px;">
+      До открытия сайта Claude
+    </div>
+  </div>
+
+  <div class="card" style="left:60px; right:60px; bottom:148px; top:530px;">
+    <div style="font-size:22px; font-weight:700; color:var(--black); margin-bottom:28px;">
+      Выбирай эти страны:
+    </div>
+    <div class="step-item"><div class="step-circle">🇺🇸</div><div class="step-text">США — лучший выбор</div></div>
+    <div class="step-item"><div class="step-circle">🇩🇪</div><div class="step-text">Германия</div></div>
+    <div class="step-item"><div class="step-circle">🇳🇱</div><div class="step-text">Нидерланды</div></div>
+    <div class="step-item"><div class="step-circle">🇬🇧</div><div class="step-text">Великобритания</div></div>
+
+    <div class="warn-box">
+      <span style="font-size:28px;">⚠️</span>
+      <div class="warn-text">
+        <strong>Не используй</strong> Россию и страны СНГ — регистрация не пройдёт
+      </div>
+    </div>
+  </div>
+
+  <div class="badge">
+    <div class="badge-avatar"><span>AR</span></div>
+    <div class="badge-info">
+      <div class="badge-name">artreut</div>
+      <div class="badge-sub">Websites, Brand Identity, AI</div>
+    </div>
+    <div class="badge-cta">Сохрани 🔖</div>
+  </div>
+</div>
+
+<div class="slide-sep"></div>
+
+<!-- ════════════════════════════════
+     СЛАЙД 3 — РЕГИСТРАЦИЯ
+════════════════════════════════ -->
+<div class="slide-label">Слайд 3 / 8</div>
+<div class="slide" id="s3">
+  <div class="slide-tag">Шаг 2 из 5</div>
+  <div class="counter"><span>3</span> / 8 →</div>
+
+  <div style="position:absolute; top:130px; left:60px; right:60px;">
+    <div class="green-line" style="position:relative; margin-bottom:32px;"></div>
+    <div class="t-display" style="font-size:88px;">
+      Открой<br><span class="t-green">claude.ai</span>
+    </div>
+    <div style="font-size:26px; font-weight:600; color:var(--gray); margin-top:16px;">
+      И нажми «Войти»
+    </div>
+  </div>
+
+  <div class="card" style="left:60px; right:60px; bottom:148px; top:520px;">
+    <div style="font-size:22px; font-weight:700; color:var(--black); margin-bottom:28px;">
+      Два способа:
+    </div>
+    <div class="step-item">
+      <div class="step-circle">G</div>
+      <div class="step-text"><strong>Через Google</strong><br><span style="font-size:22px; color:var(--gray);">Самый быстрый способ</span></div>
+    </div>
+    <div class="step-item">
+      <div class="step-circle">@</div>
+      <div class="step-text"><strong>Через Email</strong><br><span style="font-size:22px; color:var(--gray);">Вводишь email + пароль</span></div>
+    </div>
+
+    <div class="sep"></div>
+
+    <div style="background:rgba(0,200,83,.08); border-radius:20px; padding:24px 28px;">
+      <div style="font-size:22px; font-weight:700; color:#006b30; line-height:1.5;">
+        💡 Если российский номер<br>не принимается — смотри<br>следующий слайд
+      </div>
+    </div>
+  </div>
+
+  <div class="badge">
+    <div class="badge-avatar"><span>AR</span></div>
+    <div class="badge-info">
+      <div class="badge-name">artreut</div>
+      <div class="badge-sub">Websites, Brand Identity, AI</div>
+    </div>
+    <div class="badge-cta">Сохрани 🔖</div>
+  </div>
+</div>
+
+<div class="slide-sep"></div>
+
+<!-- ════════════════════════════════
+     СЛАЙД 4 — ВИРТУАЛЬНЫЙ НОМЕР
+════════════════════════════════ -->
+<div class="slide-label">Слайд 4 / 8</div>
+<div class="slide" id="s4">
+  <div class="slide-tag">Шаг 3 из 5</div>
+  <div class="counter"><span>4</span> / 8 →</div>
+
+  <div style="position:absolute; top:130px; left:60px; right:60px;">
+    <div class="green-line" style="position:relative; margin-bottom:32px;"></div>
+    <div class="t-display" style="font-size:80px;">
+      Проблема<br>с<span class="t-green"> номером</span>
+    </div>
+    <div style="font-size:26px; font-weight:600; color:var(--gray); margin-top:16px;">
+      Российский часто не работает
+    </div>
+  </div>
+
+  <div class="card" style="left:60px; right:60px; bottom:148px; top:500px;">
+    <div style="font-size:22px; font-weight:700; color:var(--black); margin-bottom:6px;">
+      Решение — виртуальный номер:
+    </div>
+
+    <a href="https://smsfast.cc/" target="_blank" class="link-tag">
+      <span class="link-icon">🔗</span>
+      <span>smsfast.cc</span>
+    </a>
+
+    <div class="sep"></div>
+
+    <div class="step-item"><div class="step-circle">1</div><div class="step-text">Зарегистрируйся на сайте</div></div>
+    <div class="step-item"><div class="step-circle">2</div><div class="step-text">Пополни баланс</div></div>
+    <div class="step-item"><div class="step-circle">3</div><div class="step-text">Купи номер для <strong>Claude / Anthropic</strong></div></div>
+    <div class="step-item"><div class="step-circle">4</div><div class="step-text">Вставь номер при регистрации</div></div>
+    <div class="step-item"><div class="step-circle">5</div><div class="step-text">Получи SMS-код</div></div>
+
+    <div style="margin-top:8px; font-size:20px; font-weight:700; color:var(--green);">
+      ⏱ Занимает 2–5 минут
+    </div>
+  </div>
+
+  <div class="badge">
+    <div class="badge-avatar"><span>AR</span></div>
+    <div class="badge-info">
+      <div class="badge-name">artreut</div>
+      <div class="badge-sub">Websites, Brand Identity, AI</div>
+    </div>
+    <div class="badge-cta">Сохрани 🔖</div>
+  </div>
+</div>
+
+<div class="slide-sep"></div>
+
+<!-- ════════════════════════════════
+     СЛАЙД 5 — ОПЛАТА
+════════════════════════════════ -->
+<div class="slide-label">Слайд 5 / 8</div>
+<div class="slide" id="s5">
+  <div class="slide-tag">Шаг 4 из 5</div>
+  <div class="counter"><span>5</span> / 8 →</div>
+
+  <div style="position:absolute; top:130px; left:60px; right:60px;">
+    <div class="green-line" style="position:relative; margin-bottom:32px;"></div>
+    <div class="t-display" style="font-size:82px;">
+      Оплата<br><span class="t-green">из России</span>
+    </div>
+    <div style="font-size:26px; font-weight:600; color:var(--gray); margin-top:16px;">
+      Российские карты не работают
+    </div>
+  </div>
+
+  <div class="card" style="left:60px; right:60px; bottom:148px; top:510px;">
+    <div style="font-size:22px; font-weight:700; color:var(--black); margin-bottom:6px;">
+      Используй Telegram-бот:
+    </div>
+
+    <a href="https://t.me/amigopay" target="_blank" class="link-tag">
+      <span class="link-icon">✈️</span>
+      <span>@amigopay в Telegram</span>
+    </a>
+
+    <div class="sep"></div>
+
+    <div style="font-size:20px; font-weight:600; color:var(--gray); margin-bottom:20px;">
+      Через него можно оплачивать зарубежные сервисы в рублях:
+    </div>
+
+    <div class="step-item"><div class="step-circle">1</div><div class="step-text">Напиши боту в Telegram</div></div>
+    <div class="step-item"><div class="step-circle">2</div><div class="step-text">Укажи сервис — <strong>Claude</strong></div></div>
+    <div class="step-item"><div class="step-circle">3</div><div class="step-text">Оплати в рублях</div></div>
+    <div class="step-item"><div class="step-circle">4</div><div class="step-text">Получаешь подписку ✓</div></div>
+
+    <div style="margin-top:8px; padding:16px 20px; background:rgba(0,200,83,.08); border-radius:16px; font-size:19px; font-weight:600; color:#006b30;">
+      Работает также для ChatGPT, Midjourney и других AI
+    </div>
+  </div>
+
+  <div class="badge">
+    <div class="badge-avatar"><span>AR</span></div>
+    <div class="badge-info">
+      <div class="badge-name">artreut</div>
+      <div class="badge-sub">Websites, Brand Identity, AI</div>
+    </div>
+    <div class="badge-cta">Сохрани 🔖</div>
+  </div>
+</div>
+
+<div class="slide-sep"></div>
+
+<!-- ════════════════════════════════
+     СЛАЙД 6 — ПЕРВЫЙ ЗАПРОС
+════════════════════════════════ -->
+<div class="slide-label">Слайд 6 / 8</div>
+<div class="slide" id="s6">
+  <div class="slide-tag">Шаг 5 из 5</div>
+  <div class="counter"><span>6</span> / 8 →</div>
+
+  <div style="position:absolute; top:130px; left:60px; right:60px;">
+    <div class="green-line" style="position:relative; margin-bottom:32px;"></div>
+    <div class="t-display" style="font-size:76px;">
+      Что написать<br><span class="t-green">в первый раз</span>
+    </div>
+    <div style="font-size:26px; font-weight:600; color:var(--gray); margin-top:16px;">
+      Просто скопируй 👇
+    </div>
+  </div>
+
+  <div class="card" style="left:60px; right:60px; bottom:148px; top:490px;">
+    <!-- Quote 1 -->
+    <div style="background:#f8f8f8; border-radius:20px; padding:28px 32px; margin-bottom:20px; border-left:5px solid var(--green);">
+      <div style="font-size:21px; font-weight:600; color:#333; line-height:1.6; font-style:italic;">
+        «Объясни простыми словами что такое Claude и как использовать в работе»
+      </div>
+    </div>
+
+    <div style="text-align:center; font-size:20px; font-weight:700; color:var(--gray); margin-bottom:20px;">или</div>
+
+    <!-- Quote 2 -->
+    <div style="background:#f8f8f8; border-radius:20px; padding:28px 32px; border-left:5px solid var(--green);">
+      <div style="font-size:21px; font-weight:600; color:#333; line-height:1.6; font-style:italic;">
+        «Представь, что я новичок. Помоги мне научиться делать сайты с помощью Claude пошагово»
+      </div>
+    </div>
+
+    <div style="margin-top:24px; font-size:22px; font-weight:700; color:var(--black);">
+      💡 Он сам объяснит следующий шаг
+    </div>
+  </div>
+
+  <div class="badge">
+    <div class="badge-avatar"><span>AR</span></div>
+    <div class="badge-info">
+      <div class="badge-name">artreut</div>
+      <div class="badge-sub">Websites, Brand Identity, AI</div>
+    </div>
+    <div class="badge-cta">Сохрани 🔖</div>
+  </div>
+</div>
+
+<div class="slide-sep"></div>
+
+<!-- ════════════════════════════════
+     СЛАЙД 7 — ЧТО УМЕЕТ
+════════════════════════════════ -->
+<div class="slide-label">Слайд 7 / 8</div>
+<div class="slide" id="s7">
+  <div class="slide-tag">Возможности</div>
+  <div class="counter"><span>7</span> / 8 →</div>
+
+  <div style="position:absolute; top:130px; left:60px; right:60px;">
+    <div class="green-line" style="position:relative; margin-bottom:32px;"></div>
+    <div class="t-display" style="font-size:90px;">
+      Что умеет<br><span class="t-green">Claude</span>
+    </div>
+  </div>
+
+  <div class="card" style="left:60px; right:60px; bottom:148px; top:440px;">
+    <div class="item-row"><div class="item-num">✓</div><div class="item-text">Создавать сайты с нуля</div></div>
+    <div class="item-row"><div class="item-num">✓</div><div class="item-text">Писать тексты и посты</div></div>
+    <div class="item-row"><div class="item-num">✓</div><div class="item-text">Генерировать идеи</div></div>
+    <div class="item-row"><div class="item-num">✓</div><div class="item-text">Анализировать файлы</div></div>
+    <div class="item-row"><div class="item-num">✓</div><div class="item-text">Писать и объяснять код</div></div>
+    <div class="item-row"><div class="item-num">✓</div><div class="item-text">Учить новым навыкам</div></div>
+    <div class="item-row"><div class="item-num">✓</div><div class="item-text">Автоматизировать работу</div></div>
+  </div>
+
+  <div class="badge">
+    <div class="badge-avatar"><span>AR</span></div>
+    <div class="badge-info">
+      <div class="badge-name">artreut</div>
+      <div class="badge-sub">Websites, Brand Identity, AI</div>
+    </div>
+    <div class="badge-cta">Сохрани 🔖</div>
+  </div>
+</div>
+
+<div class="slide-sep"></div>
+
+<!-- ════════════════════════════════
+     СЛАЙД 8 — ФИНАЛ
+════════════════════════════════ -->
+<div class="slide-label">Слайд 8 / 8</div>
+<div class="slide" id="s8">
+  <div class="deco-circle deco1"></div>
+
+  <div class="slide-tag">Главный вывод</div>
+  <div class="counter"><span>8</span> / 8</div>
+
+  <div style="position:absolute; top:130px; left:60px; right:60px;">
+    <div class="green-line" style="position:relative; margin-bottom:36px;"></div>
+    <div class="t-display" style="font-size:86px; margin-bottom:12px;">
+      Не нужен курс<br>«как работать<br>с <span class="t-green">Claude».</span>
+    </div>
+    <div class="t-display" style="font-size:60px; color:rgba(0,0,0,.25);">
+      Claude сам<br>тебя научит.
+    </div>
+  </div>
+
+  <div class="card" style="left:60px; right:60px; bottom:148px; height:420px;">
+    <div style="border-left:6px solid var(--green); padding-left:28px;">
+      <div style="font-size:28px; font-weight:800; color:var(--black); margin-bottom:16px;">
+        Просто напиши ему:
+      </div>
+      <div style="font-size:23px; font-weight:600; color:#333; line-height:1.65; font-style:italic;">
+        «Что мне нужно сделать прямо сейчас чтобы начать работать?»
+      </div>
+    </div>
+
+    <div class="sep"></div>
+
+    <div style="display:flex; gap:16px; align-items:center;">
+      <div style="font-size:42px;">🎯</div>
+      <div style="font-size:24px; font-weight:700; color:var(--black); line-height:1.4;">
+        Самый ценный навык сейчас —<br>
+        <span style="color:var(--green);">уметь работать с AI.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="badge">
+    <div class="badge-avatar"><span>AR</span></div>
+    <div class="badge-info">
+      <div class="badge-name">artreut</div>
+      <div class="badge-sub">Websites, Brand Identity, AI</div>
+    </div>
+    <div class="badge-cta">Подписаться ›</div>
+  </div>
+</div>
+
+</div><!-- end scale-wrap -->
+</div><!-- end carousel-outer -->
+
+<script>
+function setScale(s) {
+  const wrap = document.getElementById('scaleWrap');
+  wrap.style.transform = `scale(${s})`;
+  wrap.style.transformOrigin = 'top center';
+  // adjust outer height
+  const h = wrap.scrollHeight * s;
+  wrap.style.marginBottom = `-${wrap.scrollHeight * (1-s)}px`;
+}
+// default scale
+setScale(0.45);
+</script>
+</body>
+</html>
